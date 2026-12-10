@@ -18,7 +18,10 @@ target/
 *.iws
 *.iml
 *.ipr
-./http-client.env.json
+/http-client.env.json
+/.case5-runs/
+/.case6-runs/
+/docker-compose.override.yml
 
 ### NetBeans ###
 /nbproject/private/
@@ -33,3 +36,9 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Local monitoring ###
+/grafana/data/
+/prometheus/data/
+
+/run-payment-test.sh

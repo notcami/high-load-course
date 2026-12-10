@@ -1,19 +1,17 @@
-### Run test remotely
-# @timeout 120
+### Кейс 9
 POST http://77.234.215.138:34321/run
 Content-Type: application/json
 
 {
   "serviceName": "{{serviceName}}",
   "token": "{{token}}",
-  "branch": "main",
-  "accounts": "acc-12,acc-20",
-  "ratePerSecond": 2,
-  "testCount": 10,
-  "processingTimeMillis": 80000,
+  "branch": "hw-09",
+  "accounts": "acc-12",
+  "ratePerSecond": 1000,
+  "testCount": 200000,
+  "processingTimeMillis": 50000,
   "onPremises": true
 }
 
-### Stop running test to save credits
-# @timeout 120
+### Остановить тест
 POST http://77.234.215.138:31234/test/stop/{{serviceName}}
