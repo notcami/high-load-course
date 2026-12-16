@@ -116,5 +116,32 @@
     "uniquePayments": 200000,
     "warmupPayments": 4000,
     "withinDeadline": 200000
+  },
+  "remoteBombardier": {
+    "testedCommit": "479de524bcaf29b563bed9e98259faf17c2a4729",
+    "parameters": {
+      "branch": "hw-09",
+      "accounts": "acc-12",
+      "ratePerSecond": 1000,
+      "testCount": 200000,
+      "processingTimeMillis": 50000,
+      "onPremises": true
+    },
+    "observedFrom": "2026-12-16T13:55:42.962133+00:00",
+    "allCompletedBy": "2026-12-16T13:59:25.184970+00:00",
+    "payOrderHttpOK": 200000,
+    "paymentsReceived": 200000,
+    "providerCalls": {
+      "SUCCESS": 1602
+    },
+    "clientOutcomes": {
+      "SUCCESS": 200000,
+      "FAIL": 0,
+      "ERROR": 0
+    },
+    "income": 80747592,
+    "expenses": 6000000,
+    "grafana": "http://77.234.215.138:33000/d/KVr-Vmpnz/services-statistic?orgId=default&from=1797429322000&to=1797429590000&timezone=Europe%2FMoscow&var-service=cap-m3400-09",
+    "snapshotFromSamples": "https://snapshots.raintank.io/dashboard/snapshot/tvyvL38lc8Y6nbTcYERhgk6AD9hGsTrE"
   }
 }
