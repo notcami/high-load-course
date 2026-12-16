@@ -6,8 +6,10 @@ import io.micrometer.core.instrument.simple.SimpleMeterRegistry
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 import org.mockito.Mockito.*
+import org.springframework.dao.DataAccessResourceFailureException
 import ru.quipy.apigateway.APIController.Order
 import ru.quipy.apigateway.APIController.OrderStatus
+import ru.quipy.domain.EventRecord
 import ru.quipy.payments.logic.PaymentMetrics.Outcome
 import java.net.InetSocketAddress
 import java.time.Duration
@@ -61,6 +63,8 @@ class BulkPaymentTest {
                 Outcome.PROVIDER_REJECTED, Outcome.DEADLINE), batch.map { results.getValue(it).outcome })
             assertEquals("Declined", results.getValue(batch[1]).reason)
             assertEquals(1, requests.get())
+            assertEquals(1.0, registry.get("online.shop.provider.batches").counter().count())
+            assertEquals(4.0, registry.get("online.shop.provider.started").counter().count())
         } finally {
             server.stop(0)
         }
@@ -94,6 +98,36 @@ class BulkPaymentTest {
     }
 
     @Test
+    fun `a lost result write retries the same records without repeating the provider call`() {
+        val provider = mock(BulkPaymentProvider::class.java)
+        doAnswer { call ->
+            call.getArgument<List<BatchPayment>>(0).associateWith { PaymentResult(Outcome.SUCCESS) }
+        }.`when`(provider).send(anyList())
+        val journal = mock(PaymentBatchJournal::class.java)
+        val result = listOf(mock(EventRecord::class.java))
+        doReturn(result).`when`(journal).resultRecords(anyMap(), anyLong(), anyLong())
+        val writes = mutableListOf<List<EventRecord>>()
+        doAnswer { call ->
+            writes.add(call.getArgument(0))
+            if (writes.size == 2) throw DataAccessResourceFailureException("lost acknowledgement")
+            Unit
+        }.`when`(journal).append(anyList())
+        val intake = BulkPaymentIntake(provider, journal, metrics, registry, account, 1, 1, 1, 10)
+        val order = Order(UUID.randomUUID(), UUID.randomUUID(), now(), OrderStatus.COLLECTING, 100)
+        intake.start()
+        try {
+            requireNotNull(intake.submit(order, UUID.randomUUID(), now() + 10_000)).get(3, TimeUnit.SECONDS)
+        } finally {
+            intake.shutdown()
+        }
+        verify(provider, times(1)).send(anyList())
+        assertEquals(3, writes.size)
+        assertSame(result, writes[1])
+        assertSame(result, writes[2])
+        assertEquals(1.0, registry.get("online.shop.payment.completed").tag("outcome", "SUCCESS").counter().count())
+    }
+
+    @Test
     fun `full intake and failed storage do not acknowledge a payment or contact the provider`() {
         val provider = mock(BulkPaymentProvider::class.java)
         val journal = mock(PaymentBatchJournal::class.java)
@@ -107,6 +141,9 @@ class BulkPaymentTest {
         try {
             assertThrows(ExecutionException::class.java) { accepted.get(5, TimeUnit.SECONDS) }
             verifyNoInteractions(provider)
+            assertNull(registry.find("online.shop.payment.ingress").tag("outcome", "ACCEPTED").counter())
+            assertEquals(1.0, registry.get("online.shop.payment.storage.failures").counter().count())
+            assertEquals(1.0, registry.get("online.shop.payment.ingress").tag("outcome", "REJECTED").counter().count())
         } finally {
             intake.shutdown()
         }

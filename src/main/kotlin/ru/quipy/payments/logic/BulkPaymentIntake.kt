@@ -36,6 +36,7 @@ internal class BulkPaymentIntake(
         require(workers > 0 && capacity > 0 && maxBatchSize > 0 && maxWaitMillis > 0 && account.parallelRequests > 0)
     }
 
+    private val storageFailures = registry.counter("online.shop.payment.storage.failures", "service", metrics.serviceName)
     private val logger = LoggerFactory.getLogger(javaClass)
     private val queue = ArrayBlockingQueue<BatchPayment>(capacity)
     private val batchSize = minOf(maxBatchSize, account.parallelRequests)
@@ -62,8 +63,10 @@ internal class BulkPaymentIntake(
     override fun submit(order: Order, paymentId: UUID, deadline: Long): CompletableFuture<Long>? {
         val payment = BatchPayment(order.id, paymentId, order.price, deadline)
         val accepted = accepting && deadline > payment.createdAt && pending.tryAcquire()
-        metrics.incomingDecision(accepted)
-        if (!accepted) return null
+        if (!accepted) {
+            metrics.incomingDecision(false)
+            return null
+        }
         queue.add(payment)
         metrics.received()
         return payment.accepted
@@ -89,11 +92,15 @@ internal class BulkPaymentIntake(
             journal.create(batch)
         } catch (e: Exception) {
             pending.release(batch.size)
+            storageFailures.increment(batch.size.toDouble())
             batch.forEach { it.accepted.completeExceptionally(e) }
             logger.error("Could not persist incoming payments", e)
             return
         }
-        batch.forEach { it.accepted.complete(it.createdAt) }
+        batch.forEach {
+            metrics.incomingDecision(true)
+            it.accepted.complete(it.createdAt)
+        }
         workersPool.execute {
             pending.release(batch.size)
             try {

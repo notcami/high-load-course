@@ -49,7 +49,7 @@ internal class BulkPaymentProvider(
         val call = client.newCall(request)
         call.timeout().timeout(minOf(timeoutMillis, (latestDeadline - now()).coerceAtLeast(1)), TimeUnit.MILLISECONDS)
         val started = System.nanoTime()
-        live.forEach { metrics.providerStarted(account.accountName) }
+        metrics.bulkStarted(account.accountName, live.size)
         val results = try {
             call.execute().use { response ->
                 if (response.isSuccessful) {

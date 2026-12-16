@@ -25,9 +25,403 @@
   "fiscalYearStartMonth": 0,
   "graphTooltip": 1,
   "id": 4,
-  "links": [],
+  "links": [
+    {
+      "title": "Case 9 · acc-12",
+      "type": "link",
+      "url": "/d/hw09-acc12/case-9-c2b7-acc-12-c2b7-1-000-rps",
+      "icon": "dashboard",
+      "includeVars": true,
+      "keepTime": true
+    }
+  ],
   "liveNow": true,
   "panels": [
+    {
+      "id": 129,
+      "type": "row",
+      "title": "Case 9",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 130,
+      "type": "timeseries",
+      "title": "Case 9 · Payments accepted and received by acc-12",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 1,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Принял магазин"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Получил acc-12"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Цель"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 1
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    6,
+                    4
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(online_shop_payment_ingress_total{service=~\"$service\",outcome=\"ACCEPTED\"}[15s]))",
+          "legendFormat": "Принял магазин",
+          "instant": false,
+          "range": true,
+          "editorMode": "code",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          }
+        },
+        {
+          "refId": "B",
+          "expr": "sum(rate(external_sys_submit_total{service=~\"$service\",accountName=\"acc-12\"}[15s]))",
+          "legendFormat": "Получил acc-12",
+          "instant": false,
+          "range": true,
+          "editorMode": "code",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          }
+        },
+        {
+          "refId": "C",
+          "expr": "vector(1000)",
+          "legendFormat": "Цель",
+          "instant": false,
+          "range": true,
+          "editorMode": "code",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          }
+        }
+      ],
+      "description": "Приём учитывается после записи в PostgreSQL. Получение измеряется счётчиком платежей на стороне Bombardier.",
+      "links": [
+        {
+          "title": "Case 9 · All panels",
+          "url": "/d/hw09-acc12/case-9-c2b7-acc-12-c2b7-1-000-rps?from=${__from}&to=${__to}&${service:queryparam}",
+          "includeVars": true,
+          "keepTime": true
+        }
+      ]
+    },
+    {
+      "id": 131,
+      "type": "timeseries",
+      "title": "Case 9 · Queue and active workers",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 1,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(payment_queue_size{service=~\"$service\"})",
+          "legendFormat": "В очереди, платежей",
+          "instant": false,
+          "range": true,
+          "editorMode": "code",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          }
+        },
+        {
+          "refId": "B",
+          "expr": "sum(payment_active_workers{service=~\"$service\"})",
+          "legendFormat": "Занято потоков",
+          "instant": false,
+          "range": true,
+          "editorMode": "code",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          }
+        },
+        {
+          "refId": "C",
+          "expr": "vector(128)",
+          "legendFormat": "Потоков по умолчанию",
+          "instant": false,
+          "range": true,
+          "editorMode": "code",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          }
+        }
+      ],
+      "description": "До 8 192 платежей в очереди. Поток занят отправкой и записью результата одного пакета.",
+      "links": [
+        {
+          "title": "Case 9 · All panels",
+          "url": "/d/hw09-acc12/case-9-c2b7-acc-12-c2b7-1-000-rps?from=${__from}&to=${__to}&${service:queryparam}",
+          "includeVars": true,
+          "keepTime": true
+        }
+      ]
+    },
+    {
+      "id": 132,
+      "type": "row",
+      "title": "Case 8",
+      "collapsed": true,
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 24,
+        "h": 1
+      },
+      "panels": [
+        {
+          "id": 133,
+          "type": "timeseries",
+          "title": "Provider requests · acc-9",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 10,
+            "w": 12,
+            "h": 8
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "reqps",
+              "min": 0,
+              "color": {
+                "mode": "palette-classic"
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "sum(rate(online_shop_provider_started_total{service=~\"$service\",accountName=\"acc-9\"}[15s]))",
+              "legendFormat": "Sent",
+              "instant": false,
+              "range": true,
+              "editorMode": "code",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              }
+            },
+            {
+              "refId": "B",
+              "expr": "vector(120)",
+              "legendFormat": "Rate limit",
+              "instant": false,
+              "range": true,
+              "editorMode": "code",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              }
+            }
+          ]
+        },
+        {
+          "id": 134,
+          "type": "timeseries",
+          "title": "Concurrent requests · acc-9",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "gridPos": {
+            "x": 12,
+            "y": 10,
+            "w": 12,
+            "h": 8
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "short",
+              "min": 0,
+              "color": {
+                "mode": "palette-classic"
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "sum(online_shop_provider_started_total{service=~\"$service\",accountName=\"acc-9\"}) - (sum(online_shop_provider_finished_total{service=~\"$service\",accountName=\"acc-9\"}) or vector(0))",
+              "legendFormat": "In flight",
+              "instant": false,
+              "range": true,
+              "editorMode": "code",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              }
+            },
+            {
+              "refId": "B",
+              "expr": "vector(50)",
+              "legendFormat": "Parallel limit",
+              "instant": false,
+              "range": true,
+              "editorMode": "code",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              }
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": 126,
       "type": "row",
@@ -35,7 +429,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 0,
+        "y": 10,
         "w": 24,
         "h": 1
       },
@@ -51,7 +445,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 1,
+        "y": 11,
         "w": 12,
         "h": 8
       },
@@ -109,7 +503,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 1,
+        "y": 11,
         "w": 12,
         "h": 8
       },
@@ -175,7 +569,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 9,
+        "y": 19,
         "w": 24,
         "h": 1
       },
@@ -191,7 +585,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 10,
+        "y": 20,
         "w": 12,
         "h": 8
       },
@@ -260,7 +654,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 10,
+        "y": 20,
         "w": 12,
         "h": 8
       },
@@ -318,7 +712,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 18,
+        "y": 28,
         "w": 12,
         "h": 8
       },
@@ -365,7 +759,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 18,
+        "y": 28,
         "w": 12,
         "h": 8
       },
@@ -431,7 +825,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 26,
+        "y": 36,
         "w": 24,
         "h": 1
       },
@@ -447,7 +841,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 27,
+        "y": 37,
         "w": 12,
         "h": 8
       },
@@ -516,7 +910,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 27,
+        "y": 37,
         "w": 12,
         "h": 8
       },
@@ -563,7 +957,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 35,
+        "y": 45,
         "w": 12,
         "h": 8
       },
@@ -632,7 +1026,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 35,
+        "y": 45,
         "w": 12,
         "h": 8
       },
@@ -688,7 +1082,7 @@
       "panels": [],
       "gridPos": {
         "x": 0,
-        "y": 43,
+        "y": 53,
         "w": 24,
         "h": 1
       }
@@ -703,7 +1097,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 44,
+        "y": 54,
         "w": 12,
         "h": 8
       },
@@ -761,7 +1155,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 44,
+        "y": 54,
         "w": 12,
         "h": 8
       },
@@ -827,7 +1221,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 52,
+        "y": 62,
         "w": 24,
         "h": 1
       },
@@ -843,7 +1237,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 53,
+        "y": 63,
         "w": 24,
         "h": 8
       },
@@ -912,7 +1306,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 61,
+        "y": 71,
         "w": 12,
         "h": 8
       },
@@ -959,7 +1353,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 61,
+        "y": 71,
         "w": 12,
         "h": 8
       },
@@ -997,12 +1391,288 @@
       ]
     },
     {
+      "id": 135,
+      "type": "row",
+      "title": "Case 2",
+      "collapsed": true,
+      "gridPos": {
+        "x": 0,
+        "y": 79,
+        "w": 24,
+        "h": 1
+      },
+      "panels": [
+        {
+          "id": 136,
+          "type": "timeseries",
+          "title": "Provider requests · acc-5",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 80,
+            "w": 12,
+            "h": 8
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "reqps",
+              "min": 0,
+              "color": {
+                "mode": "palette-classic"
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "sum(rate(online_shop_provider_started_total{service=~\"$service\",accountName=\"acc-5\"}[15s]))",
+              "legendFormat": "Sent",
+              "instant": false,
+              "range": true,
+              "editorMode": "code",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              }
+            },
+            {
+              "refId": "B",
+              "expr": "vector(3)",
+              "legendFormat": "Rate limit",
+              "instant": false,
+              "range": true,
+              "editorMode": "code",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              }
+            }
+          ]
+        },
+        {
+          "id": 137,
+          "type": "timeseries",
+          "title": "Concurrent requests · acc-5",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "gridPos": {
+            "x": 12,
+            "y": 80,
+            "w": 12,
+            "h": 8
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "short",
+              "min": 0,
+              "color": {
+                "mode": "palette-classic"
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "sum(online_shop_provider_started_total{service=~\"$service\",accountName=\"acc-5\"}) - (sum(online_shop_provider_finished_total{service=~\"$service\",accountName=\"acc-5\"}) or vector(0))",
+              "legendFormat": "In flight",
+              "instant": false,
+              "range": true,
+              "editorMode": "code",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              }
+            },
+            {
+              "refId": "B",
+              "expr": "vector(5)",
+              "legendFormat": "Parallel limit",
+              "instant": false,
+              "range": true,
+              "editorMode": "code",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 138,
+      "type": "row",
+      "title": "Case 1",
+      "collapsed": true,
+      "gridPos": {
+        "x": 0,
+        "y": 80,
+        "w": 24,
+        "h": 1
+      },
+      "panels": [
+        {
+          "id": 139,
+          "type": "timeseries",
+          "title": "Provider requests · acc-3",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 81,
+            "w": 12,
+            "h": 8
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "reqps",
+              "min": 0,
+              "color": {
+                "mode": "palette-classic"
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "sum(rate(online_shop_provider_started_total{service=~\"$service\",accountName=\"acc-3\"}[15s]))",
+              "legendFormat": "Sent",
+              "instant": false,
+              "range": true,
+              "editorMode": "code",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              }
+            },
+            {
+              "refId": "B",
+              "expr": "vector(10)",
+              "legendFormat": "Rate limit",
+              "instant": false,
+              "range": true,
+              "editorMode": "code",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              }
+            }
+          ]
+        },
+        {
+          "id": 140,
+          "type": "timeseries",
+          "title": "Concurrent requests · acc-3",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "gridPos": {
+            "x": 12,
+            "y": 81,
+            "w": 12,
+            "h": 8
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "short",
+              "min": 0,
+              "color": {
+                "mode": "palette-classic"
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "sum(online_shop_provider_started_total{service=~\"$service\",accountName=\"acc-3\"}) - (sum(online_shop_provider_finished_total{service=~\"$service\",accountName=\"acc-3\"}) or vector(0))",
+              "legendFormat": "In flight",
+              "instant": false,
+              "range": true,
+              "editorMode": "code",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              }
+            },
+            {
+              "refId": "B",
+              "expr": "vector(30)",
+              "legendFormat": "Parallel limit",
+              "instant": false,
+              "range": true,
+              "editorMode": "code",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "collapsed": true,
       "gridPos": {
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 69
+        "y": 81
       },
       "id": 27,
       "panels": [
@@ -1071,7 +1741,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 61
+            "y": 82
           },
           "id": 29,
           "options": {
@@ -1169,7 +1839,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 61
+            "y": 82
           },
           "id": 26,
           "options": {
@@ -1268,7 +1938,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 325
+            "y": 346
           },
           "id": 28,
           "options": {
@@ -1347,7 +2017,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 325
+            "y": 346
           },
           "id": 36,
           "options": {
@@ -1464,7 +2134,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 333
+            "y": 354
           },
           "id": 37,
           "options": {
@@ -1545,7 +2215,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 333
+            "y": 354
           },
           "id": 31,
           "options": {
@@ -1607,7 +2277,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 70
+        "y": 82
       },
       "id": 10,
       "panels": [
@@ -1669,7 +2339,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 62
+            "y": 83
           },
           "id": 2,
           "options": {
@@ -1808,7 +2478,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 62
+            "y": 83
           },
           "id": 13,
           "options": {
@@ -1909,7 +2579,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 286
+            "y": 307
           },
           "id": 25,
           "options": {
@@ -1953,7 +2623,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 71
+        "y": 83
       },
       "id": 12,
       "panels": [
@@ -2055,7 +2725,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 63
+            "y": 84
           },
           "id": 7,
           "options": {
@@ -2190,7 +2860,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 63
+            "y": 84
           },
           "id": 8,
           "options": {
@@ -2287,7 +2957,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 183
+            "y": 204
           },
           "id": 30,
           "options": {
@@ -2318,18 +2988,6 @@
               "legendFormat": "{{stage}}",
               "range": true,
               "refId": "A"
-            },
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "PBFA97CFB590B2093"
-              },
-              "exemplar": true,
-              "expr": "",
-              "hide": false,
-              "interval": "",
-              "legendFormat": "",
-              "refId": "B"
             }
           ],
           "title": "Success stages duration. Average",
@@ -2345,7 +3003,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 72
+        "y": 84
       },
       "id": 17,
       "panels": [
@@ -2448,7 +3106,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 64
+            "y": 85
           },
           "id": 3,
           "options": {
@@ -2584,7 +3242,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 64
+            "y": 85
           },
           "id": 14,
           "options": {
@@ -2722,7 +3380,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 160
+            "y": 181
           },
           "id": 32,
           "options": {
@@ -2860,7 +3518,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 160
+            "y": 181
           },
           "id": 34,
           "options": {
@@ -3022,7 +3680,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 168
+            "y": 189
           },
           "id": 43,
           "options": {
@@ -3070,7 +3728,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 73
+        "y": 85
       },
       "id": 21,
       "panels": [
@@ -3138,7 +3796,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 65
+            "y": 86
           },
           "id": 19,
           "options": {
@@ -3162,7 +3820,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "max by (name) (executor_queued_tasks{service=~\"$service\"})",
+              "expr": "max by (name) (executor_queued_tasks)",
               "interval": "",
               "legendFormat": "{{name}}",
               "range": true,
@@ -3236,7 +3894,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 65
+            "y": 86
           },
           "id": 22,
           "options": {
@@ -3334,7 +3992,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 145
+            "y": 166
           },
           "id": 100,
           "options": {
@@ -3378,7 +4036,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 74
+        "y": 86
       },
       "id": 38,
       "panels": [
@@ -3443,7 +4101,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 66
+            "y": 87
           },
           "id": 40,
           "options": {
@@ -3537,7 +4195,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 66
+            "y": 87
           },
           "id": 39,
           "options": {
@@ -3636,7 +4294,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 98
+            "y": 119
           },
           "id": 95,
           "options": {
@@ -3661,7 +4319,7 @@
                 "uid": "PBFA97CFB590B2093"
               },
               "editorMode": "code",
-              "expr": "sum by (job) (system_cpu_usage{service=~\"$service\"})",
+              "expr": "sum by (job) (system_cpu_usage)",
               "format": "time_series",
               "intervalFactor": 1,
               "legendFormat": "{{job}} - System CPU Usage",
@@ -3674,7 +4332,7 @@
                 "uid": "PBFA97CFB590B2093"
               },
               "editorMode": "code",
-              "expr": "sum by (job) (process_cpu_usage{service=~\"$service\"})",
+              "expr": "sum by (job) (process_cpu_usage)",
               "format": "time_series",
               "intervalFactor": 1,
               "legendFormat": "{{job}} -Process CPU Usage",
@@ -3746,7 +4404,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 98
+            "y": 119
           },
           "id": 42,
           "options": {
@@ -3840,7 +4498,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 106
+            "y": 127
           },
           "id": 41,
           "options": {
@@ -3883,7 +4541,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 75
+        "y": 87
       },
       "id": 97,
       "panels": [
@@ -3951,7 +4609,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 67
+            "y": 88
           },
           "id": 98,
           "maxDataPoints": 100,
@@ -4053,7 +4711,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 67
+            "y": 88
           },
           "id": 99,
           "maxDataPoints": 100,
@@ -4079,7 +4737,7 @@
                 "uid": "PBFA97CFB590B2093"
               },
               "editorMode": "code",
-              "expr": "sum by (job) (jetty_threads_config_min{service=~\"$service\"})",
+              "expr": "sum by (job) (jetty_threads_config_min)",
               "format": "time_series",
               "interval": "",
               "intervalFactor": 1,
@@ -4157,7 +4815,7 @@
             "h": 8,
             "w": 24,
             "x": 0,
-            "y": 75
+            "y": 96
           },
           "id": 24,
           "options": {
@@ -4296,7 +4954,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 83
+            "y": 104
           },
           "id": 4,
           "options": {
@@ -4319,7 +4977,7 @@
                 "uid": "PBFA97CFB590B2093"
               },
               "editorMode": "code",
-              "expr": "irate(http_server_requests_seconds_count{service=~\"$service\", uri!~\".*actuator.*\"}[5m])",
+              "expr": "irate(http_server_requests_seconds_count{uri!~\".*actuator.*\"}[5m])",
               "format": "time_series",
               "intervalFactor": 1,
               "legendFormat": "{{method}} [{{status}}] - {{uri}}",
@@ -4396,7 +5054,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 83
+            "y": 104
           },
           "id": 96,
           "options": {
@@ -4421,7 +5079,7 @@
                 "uid": "PBFA97CFB590B2093"
               },
               "editorMode": "code",
-              "expr": "sum by (job, method, status, uri) (irate(http_server_requests_seconds_sum{service=~\"$service\", exception=\"None\", uri!~\".*actuator.*\"}[5m]) / irate(http_server_requests_seconds_count{service=~\"$service\", exception=\"None\", uri!~\".*actuator.*\"}[5m]))",
+              "expr": "sum by (job, method, status, uri) (irate(http_server_requests_seconds_sum{exception=~\"[Nn]one\", uri!~\".*actuator.*\"}[5m]) / irate(http_server_requests_seconds_count{exception=~\"[Nn]one\", uri!~\".*actuator.*\"}[5m]))",
               "format": "time_series",
               "intervalFactor": 1,
               "legendFormat": "{{method}} [{{status}}] - {{uri}} - {{job}}",
@@ -4481,6 +5139,6 @@
   "timezone": "",
   "title": "Services statistic",
   "uid": "KVr-Vmpnz",
-  "version": 6,
+  "version": 7,
   "weekStart": ""
 }
