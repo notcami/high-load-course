@@ -7,7 +7,6 @@ import java.util.UUID
 import java.util.concurrent.CompletableFuture
 
 interface PaymentIntake {
-    /** A full intake returns null. A successful future acknowledges the stored payment. */
     fun submit(order: Order, paymentId: UUID, deadline: Long): CompletableFuture<Long>?
 }
 

@@ -94,29 +94,6 @@
     "first_ms": 1797425613348,
     "last_ms": 1797425817052
   },
-  "localFixedRateWithTestProvider": {
-    "duplicateItems": 0,
-    "errors": 0,
-    "firstProviderArrivalSeconds": 0.123527,
-    "forwarded": 200000,
-    "http200": 200000,
-    "httpBatches": 1981,
-    "lastAcknowledgementSeconds": 200.10357,
-    "lastProviderArrivalSeconds": 200.104212,
-    "launchSeconds": 199.999861,
-    "matchedIdsAndAmounts": 200000,
-    "maxInFlightPayments": 10290,
-    "precreatedOrders": 200000,
-    "processingTimeMillis": 50000,
-    "providerFinished": 200000,
-    "ratePerSecond": 1000,
-    "sent": 200000,
-    "startedAt": "2026-12-16T12:58:31.914434Z",
-    "testCount": 200000,
-    "uniquePayments": 200000,
-    "warmupPayments": 4000,
-    "withinDeadline": 200000
-  },
   "remoteBombardier": {
     "testedCommit": "479de524bcaf29b563bed9e98259faf17c2a4729",
     "parameters": {

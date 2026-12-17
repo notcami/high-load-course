@@ -66,12 +66,12 @@ class EventSourcingLibConfiguration {
         }
     }
 
-    @Bean
+    @Bean // hack Jetty to tweak the number of possible https2 streams
     fun jettyServerCustomizer(): JettyServletWebServerFactory {
         val jettyServletWebServerFactory = JettyServletWebServerFactory()
 
         val c = JettyServerCustomizer {
-            (it.connectors[0].getConnectionFactory("h2c") as HTTP2CServerConnectionFactory).maxConcurrentStreams = 1024
+            (it.connectors[0].getConnectionFactory("h2c") as HTTP2CServerConnectionFactory).maxConcurrentStreams = 10_000_000
         }
 
         jettyServletWebServerFactory.serverCustomizers.add(c)

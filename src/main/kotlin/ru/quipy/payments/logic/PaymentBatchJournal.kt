@@ -44,8 +44,6 @@ internal class PaymentBatchJournal(
         ON CONFLICT (id) DO NOTHING
     """.trimIndent()
 
-    // Each fresh aggregate has one owner and one provider attempt in the bulk protocol.
-    // Keep the same record IDs, versions and payloads used by the single-payment writer.
     fun create(batch: List<BatchPayment>) {
         append(batch.map { p ->
             record(p, 1, PaymentCreatedEvent(p.paymentId, p.orderId, p.amount, p.createdAt))
@@ -63,7 +61,6 @@ internal class PaymentBatchJournal(
                 finishedAt, p.amount, p.transactionId, result.reason, Duration.ofMillis(submittedAt - p.createdAt), finishedAt))
         }
 
-    // Each call appends the same stage for independent payments in one atomic statement.
     fun append(records: List<EventRecord>) {
         val stage = records.first()
         val added = jdbc.execute(ConnectionCallback { connection ->
@@ -85,7 +82,6 @@ internal class PaymentBatchJournal(
             }
         })
         if (added != records.size) {
-            // A retry after an ambiguous commit is safe only for the original payload.
             check(records.all { record ->
                 store.findEventRecordsWithAggregateVersionGraterThan(PAYMENT_TABLE, record.aggregateId, record.aggregateVersion - 1)
                     .any { it.id == record.id && it.payload == record.payload }

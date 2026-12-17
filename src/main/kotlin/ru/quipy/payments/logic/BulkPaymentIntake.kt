@@ -41,7 +41,6 @@ internal class BulkPaymentIntake(
     private val queue = ArrayBlockingQueue<BatchPayment>(capacity)
     private val batchSize = minOf(maxBatchSize, account.parallelRequests)
     private val concurrency = minOf(workers, account.parallelRequests / batchSize)
-    // One permit per payment, across the input queue and batches waiting for a worker.
     private val pending = Semaphore(capacity)
     private val writers = Executors.newFixedThreadPool(minOf(4, workers), NamedThreadFactory("payment-intake-db"))
     private val workersPool = ThreadPoolExecutor(concurrency, concurrency, 0, TimeUnit.MILLISECONDS,
@@ -124,8 +123,6 @@ internal class BulkPaymentIntake(
         results.values.forEach { metrics.completed(it.outcome) }
     }
 
-    // A lost database acknowledgement can be retried with these exact records.
-    // The provider call must never be repeated to repair a journal write.
     private fun persist(records: List<EventRecord>) {
         while (true) {
             try {

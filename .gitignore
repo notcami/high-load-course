@@ -42,5 +42,3 @@ build/
 /prometheus/data/
 
 /run-payment-test.sh
-
-/payment-rate-result.json
