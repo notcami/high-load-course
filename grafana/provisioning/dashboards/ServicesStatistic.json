@@ -25,7 +25,16 @@
   "fiscalYearStartMonth": 0,
   "graphTooltip": 1,
   "id": 4,
-  "links": [],
+  "links": [
+    {
+      "title": "Case 9 · acc-12",
+      "type": "link",
+      "url": "/d/hw09-acc12/case-9-c2b7-acc-12-c2b7-1-000-rps",
+      "icon": "dashboard",
+      "includeVars": true,
+      "keepTime": true
+    }
+  ],
   "liveNow": true,
   "panels": [
     {

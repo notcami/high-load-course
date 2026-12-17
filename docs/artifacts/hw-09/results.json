@@ -1,0 +1,124 @@
+{
+  "account": "acc-12",
+  "testedJarSHA256": "a782ccd4afc8d93d24c9f0fdc7457127c66d0449395c143d375c8b138cbf0f8d",
+  "baselineHw08": {
+    "startedAt": "2026-12-09T21:00:17.582315+00:00",
+    "parameters": {
+      "ratePerSecond": 1000,
+      "testCount": 2000,
+      "processingTimeMillis": 50000
+    },
+    "shopAccepted": 2000,
+    "shopRejected": 0,
+    "shopOutcomes": {
+      "DEADLINE": 112,
+      "LATE_SUCCESS": 60,
+      "QUEUE_FULL": 1248,
+      "SUCCESS": 580
+    },
+    "paymentsSent": 640,
+    "paymentsReceived": 640,
+    "providerCalls": {
+      "SUCCESS": 640
+    },
+    "clientOutcomes": {
+      "FAIL": 1421,
+      "SUCCESS": 579
+    },
+    "clientFailures": {
+      "CLIENT_TIMEOUT": 1408,
+      "TIMEOUT": 13
+    },
+    "income": 232982,
+    "expenses": 19200
+  },
+  "warmup": {
+    "startedAt": "2026-12-16T12:52:21.774337+00:00",
+    "parameters": {
+      "ratePerSecond": 1000,
+      "testCount": 2000,
+      "processingTimeMillis": 50000
+    },
+    "shopAccepted": 2000,
+    "shopRejected": 0,
+    "shopOutcomes": {
+      "SUCCESS": 2000
+    },
+    "paymentsSent": 2000,
+    "paymentsReceived": 2000,
+    "providerCalls": {
+      "SUCCESS": 28
+    },
+    "clientOutcomes": {
+      "FAIL": 3,
+      "SUCCESS": 1997
+    },
+    "clientFailures": {
+      "CLIENT_TIMEOUT": 3
+    },
+    "income": 792523,
+    "expenses": 60000
+  },
+  "localBombardier": {
+    "startedAt": "2026-12-16T12:53:33.152635+00:00",
+    "parameters": {
+      "ratePerSecond": 1000,
+      "testCount": 200000,
+      "processingTimeMillis": 50000
+    },
+    "shopAccepted": 200000,
+    "shopRejected": 0,
+    "shopOutcomes": {
+      "SUCCESS": 200000
+    },
+    "paymentsSent": 200000,
+    "paymentsReceived": 200000,
+    "providerCalls": {
+      "SUCCESS": 1623
+    },
+    "clientOutcomes": {
+      "SUCCESS": 200000
+    },
+    "clientFailures": {},
+    "income": 80976655,
+    "expenses": 6000000
+  },
+  "postgres": {
+    "payments": 200000,
+    "events": 600000,
+    "created": 200000,
+    "submitted": 200000,
+    "processed": 200000,
+    "successful": 200000,
+    "invalid": 0,
+    "first_ms": 1797425613348,
+    "last_ms": 1797425817052
+  },
+  "remoteBombardier": {
+    "testedCommit": "479de524bcaf29b563bed9e98259faf17c2a4729",
+    "parameters": {
+      "branch": "hw-09",
+      "accounts": "acc-12",
+      "ratePerSecond": 1000,
+      "testCount": 200000,
+      "processingTimeMillis": 50000,
+      "onPremises": true
+    },
+    "observedFrom": "2026-12-16T13:55:42.962133+00:00",
+    "allCompletedBy": "2026-12-16T13:59:25.184970+00:00",
+    "payOrderHttpOK": 200000,
+    "paymentsReceived": 200000,
+    "providerCalls": {
+      "SUCCESS": 1602
+    },
+    "clientOutcomes": {
+      "SUCCESS": 200000,
+      "FAIL": 0,
+      "ERROR": 0
+    },
+    "income": 80747592,
+    "expenses": 6000000,
+    "grafana": "http://77.234.215.138:33000/d/KVr-Vmpnz/services-statistic?orgId=default&from=1797429322000&to=1797429590000&timezone=Europe%2FMoscow&var-service=cap-m3400-09",
+    "snapshotFromSamples": "https://snapshots.raintank.io/dashboard/snapshot/tvyvL38lc8Y6nbTcYERhgk6AD9hGsTrE"
+  }
+}

@@ -35,9 +35,14 @@ class PaymentMetrics(
         registry.counter("online.shop.payment.retries", "service", serviceName, "accountName", account)
     }
 
-    fun providerStarted(account: String) = registry.counter(
+    fun bulkStarted(account: String, payments: Int) {
+        registry.counter("online.shop.provider.batches", "service", serviceName, "accountName", account).increment()
+        providerStarted(account, payments)
+    }
+
+    fun providerStarted(account: String, payments: Int = 1) = registry.counter(
         "online.shop.provider.started", "service", serviceName, "accountName", account
-    ).increment()
+    ).increment(payments.toDouble())
 
     fun retried(account: String) = registry.counter(
         "online.shop.payment.retries", "service", serviceName, "accountName", account
